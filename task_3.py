@@ -1,5 +1,4 @@
 import sys
-from pathlib import Path
 from typing import List, Dict
 
 
@@ -9,7 +8,8 @@ def parse_log_line(line: str) -> dict:
     if len(parts) < 4:
         return None  # Пропустити некоректний рядок
     date, time, level, message = parts
-    return {"date": date, "time": time, "level": level.upper(), "message": message}
+    return {"date": date, "time": time, "level": level.upper(),
+            "message": message}
 
 
 def load_logs(file_path: str) -> List[dict]:
@@ -23,10 +23,10 @@ def load_logs(file_path: str) -> List[dict]:
                     logs.append(parsed)
     except FileNotFoundError:
         print(f"Файл не знайдено: {file_path}")
-        sys.exit(1)
+        return []
     except Exception as e:
         print(f"Помилка при читанні файлу: {e}")
-        sys.exit(1)
+        return []
     return logs
 
 
@@ -61,7 +61,8 @@ def display_logs(logs: List[dict], level: str):
 
 def main():
     if len(sys.argv) < 2:
-        print("Використання: python main.py <шлях_до_файлу> [рівень_логування]")
+        print("Використання: python main.py <шлях_до_файлу> "
+              "[рівень_логування]")
         sys.exit(1)
 
     file_path = sys.argv[1]

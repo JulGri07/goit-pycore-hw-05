@@ -1,7 +1,9 @@
+""" Завдання 4 """
 
 
-# Декоратор для обробки помилок введення
 def input_error(func):
+    """ Декоратор для обробки помилок введення """
+
     def inner(*args, **kwargs):
         try:
             return func(*args, **kwargs)
@@ -13,45 +15,58 @@ def input_error(func):
             return "Contact not found."
     return inner
 
-# Обробка команди додавання контакту
+
 @input_error
 def add_contact(args, contacts):
+    """ Обробка команди додавання контакту """
+
     name, phone = args
     contacts[name] = phone
     return "Contact added."
 
-# Обробка команди зміни контакту
+
 @input_error
 def change_contact(args, contacts):
-    name, phone = args
-    if name in contacts:
-        contacts[name] = phone
-        return "Contact updated."
-    else:
-        raise KeyError
+    """ Обробка команди зміни контакту """
 
-# Обробка команди отримання телефону
+    name, phone = args
+    if name not in contacts:
+        raise KeyError
+    contacts[name] = phone
+    return "Contact updated."
+
+
 @input_error
 def show_phone(args, contacts):
+    """ Обробка команди отримання телефону """
+
     name = args[0]
     return contacts[name]
 
-# Обробка команди виводу всіх контактів
+
 @input_error
 def show_all(contacts):
+    """ Обробка команди виводу всіх контактів """
+
     if not contacts:
         return "No contacts found."
     return '\n'.join([f"{name}: {phone}" for name, phone in contacts.items()])
 
-# Парсер введеного рядка
+
 def parse_input(user_input):
+    """ Парсер введеного рядка """
+
     parts = user_input.strip().split()
+    if not parts:
+        return "", []
     command = parts[0].lower()
     args = parts[1:]
     return command, args
 
-# Основна функція з циклом обробки
+
 def main():
+    """ Основна функція з циклом обробки """
+
     contacts = {}
     print("Welcome to the assistant bot!")
     while True:
@@ -61,7 +76,7 @@ def main():
         if command in ["close", "exit"]:
             print("Good bye!")
             break
-        elif command == "hello":
+        if command == "hello":
             print("How can I help you?")
         elif command == "add":
             print(add_contact(args, contacts))
@@ -73,6 +88,7 @@ def main():
             print(show_all(contacts))
         else:
             print("Invalid command.")
+
 
 if __name__ == "__main__":
     main()
